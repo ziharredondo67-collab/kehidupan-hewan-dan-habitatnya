@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Habitat Laut – Sentuh Hewannya!</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);--bg:#d8f0f8;--card:#fff;--tx:#0d3550;--ac:#0b6e99}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#08202e;--card:#0f3347;--tx:#dff2fa;--ac:#5ec3ea}}
+:root[data-theme="dark"]{--bg:#08202e;--card:#0f3347;--tx:#dff2fa;--ac:#5ec3ea}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font-family:"Trebuchet MS",system-ui,sans-serif;padding:10px}
+.wrap{max-width:900px;margin:0 auto}
+h1{font-size:1.2rem;margin:4px 0 8px;text-align:center}
+svg{width:100%;height:auto;display:block;border-radius:16px;box-shadow:0 6px 20px #0004;touch-action:manipulation}
+.animal{cursor:pointer;transform-box:fill-box;transform-origin:50% 50%}
+.animal:focus{outline:none}.animal:hover{filter:brightness(1.1)}
+.pop{animation:pop .6s}
+@keyframes pop{30%{transform:scale(1.12,.92)}60%{transform:scale(.95,1.08)}}
+.q{animation:pulse 1.6s infinite;transform-box:fill-box;transform-origin:center}
+@keyframes pulse{50%{transform:scale(1.25)}}
+.fR{animation:fR linear infinite}.fL{animation:fL linear infinite}
+@keyframes fR{from{transform:translateX(-60px)}to{transform:translateX(870px)}}
+@keyframes fL{from{transform:translateX(870px)}to{transform:translateX(-60px)}}
+.kick{animation:kk 1s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 50%}
+@keyframes kk{50%{transform:rotate(14deg)}}
+.bs{animation:bs 2.4s ease-out infinite}
+@keyframes bs{from{transform:translate(0,0);opacity:0}20%{opacity:.8}to{transform:translate(6px,-60px);opacity:0}}
+.jd{animation:jd 12s ease-in-out infinite alternate}
+@keyframes jd{to{transform:translate(34px,-46px)}}
+.jp{animation:jp 2.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0%}
+@keyframes jp{50%{transform:scale(1.08,.9)}}
+.swim{animation:swim 26s linear infinite}
+@keyframes swim{from{transform:translateX(-260px)}to{transform:translateX(1050px)}}
+.drift{animation:swim 75s linear infinite}
+.bob{animation:bob 5s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(14px)}}
+.fluke{animation:fl 3s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 50%}
+@keyframes fl{50%{transform:rotate(14deg)}}
+.tail{animation:tl 1.2s ease-in-out infinite;transform-box:fill-box;transform-origin:100% 50%}
+@keyframes tl{50%{transform:rotate(-14deg)}}
+.flap{animation:fp 2.4s ease-in-out infinite;transform-box:fill-box;transform-origin:0% 0%}
+@keyframes fp{50%{transform:rotate(26deg)}}
+.tent{animation:tn 3s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 0%}
+@keyframes tn{50%{transform:rotate(9deg)}}
+.breath{animation:br 3.5s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes br{50%{transform:scale(1.05,.96)}}
+.sway{animation:sw 4s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
+@keyframes sw{50%{transform:rotate(5deg)}}
+.ray{animation:ray 7s ease-in-out infinite alternate}
+@keyframes ray{from{opacity:.04}to{opacity:.22}}
+.bub{animation:bub linear infinite}
+@keyframes bub{from{transform:translateY(0);opacity:0}15%{opacity:.7}to{transform:translateY(-470px);opacity:0}}
+#info{background:var(--card);border-radius:14px;padding:12px 14px;margin-top:10px;box-shadow:0 2px 10px #0002;display:flex;gap:12px;align-items:flex-start;min-height:90px}
+#ic{font-size:2.4rem;line-height:1}
+#nm{font-weight:700;font-size:1.1rem;color:var(--ac)}
+#tx{margin:4px 0 8px;line-height:1.45}
+button{background:transparent;color:var(--ac);border:2px solid var(--ac);border-radius:20px;padding:6px 14px;font:inherit;cursor:pointer}
+@media (prefers-reduced-motion:reduce){*{animation-duration:30s!important}}
+</style></head><body><div class="wrap">
+<h1>🌊 Habitat Laut – sentuh hewannya!</h1>
+<svg id="s" viewBox="0 0 800 450" role="img" aria-label="Laut dengan hiu, paus, gurita, dan penyu">
+<defs>
+<linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#5fd0ee"/><stop offset=".6" stop-color="#1b8fc0"/><stop offset="1" stop-color="#0a4a78"/></linearGradient>
+<clipPath id="sb"><path d="M0 30 Q20 8 80 8 Q140 8 178 32 Q140 52 80 52 Q30 52 0 30Z"/></clipPath>
+<g id="fish"><ellipse rx="9" ry="5"/><path d="M-7 0 L-16 -5 L-16 5Z"/><circle cx="4" cy="-1.5" r="1.4" fill="#111"/></g>
+<g id="jelly"><path d="M-16 0 A16 14 0 0 1 16 0 Q8 5 0 3 Q-8 5 -16 0Z" fill-opacity=".75" stroke="none"/><ellipse cx="-5" cy="-6" rx="5" ry="3" fill="#fff" fill-opacity=".45" stroke="none"/><g class="tent" fill="none" stroke-width="2" stroke-linecap="round" stroke-opacity=".7"><path d="M-9 3 q-4 10 0 18 q4 8 0 16"/><path d="M-3 4 q4 12 0 20 q-4 8 0 18"/><path d="M4 4 q-4 10 0 18 q4 8 0 14"/><path d="M10 3 q4 10 0 16 q-4 8 0 14"/></g></g>
+</defs>
+<rect width="800" height="450" fill="url(#sea)"/>
+<g fill="#fff"><polygon class="ray" points="100,0 170,0 330,420 160,420"/><polygon class="ray" points="420,0 480,0 640,420 520,420" style="animation-delay:-2s"/><polygon class="ray" points="650,0 700,0 800,420 730,420" style="animation-delay:-4s"/></g>
+<path d="M0 392 Q200 372 400 392 T800 382 V450 H0Z" fill="#e9d29a"/><path d="M0 420 Q220 405 430 424 T800 414 V450 H0Z" fill="#d6bb7c"/>
+<!-- tanaman & karang -->
+<g stroke="#2e9e55" stroke-width="9" fill="none" stroke-linecap="round"><path class="sway" d="M30 400 q-16 -30 0 -60 q16 -30 0 -60"/><path class="sway" d="M52 405 q14 -26 0 -50" style="animation-delay:-1s"/><path class="sway" d="M330 398 q-14 -28 0 -56 q14 -28 0 -56" style="animation-delay:-2s"/><path class="sway" d="M755 398 q-14 -30 0 -60 q14 -30 0 -60" style="animation-delay:-.5s"/><path class="sway" d="M777 404 q12 -22 0 -44" style="animation-delay:-3s"/></g>
+<g stroke="#ff7a59" stroke-width="8" fill="none" stroke-linecap="round"><path d="M430 400 v-44 M430 380 l-16 -18 M430 370 l16 -16 M452 402 v-28 M452 388 l10 -12"/></g>
+<circle cx="500" cy="396" r="16" fill="#e86fa0"/><circle cx="494" cy="392" r="3" fill="#f7b2cf"/><circle cx="506" cy="398" r="3" fill="#f7b2cf"/>
+<g id="jf" pointer-events="none" aria-hidden="true"></g>
+<g id="fsh" pointer-events="none" aria-hidden="true"></g>
+<!-- PAUS -->
+<g transform="translate(60,50)"><g class="bob"><g class="animal" data-a="paus" tabindex="0" role="button" aria-label="Paus">
+<path class="fluke" d="M20 70 Q-16 60 -40 28 Q-18 40 -2 54 Q-16 92 -44 116 Q-10 102 20 80Z" fill="#3f6f98"/>
+<ellipse cx="150" cy="70" rx="140" ry="48" fill="#4d7fa8"/><ellipse cx="160" cy="92" rx="112" ry="22" fill="#cfe3ef"/>
+<path d="M90 98 q40 8 90 6 M100 108 q40 6 80 4" stroke="#9fc0d6" stroke-width="2" fill="none"/>
+<path class="tail" d="M185 100 Q170 132 150 138 Q186 132 208 104Z" fill="#3f6f98"/>
+<circle cx="250" cy="60" r="4.5" fill="#111"/><circle cx="251.5" cy="58.5" r="1.4" fill="#fff"/><path d="M232 80 Q258 92 280 74" stroke="#2f5578" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+<g class="q"><circle cx="150" cy="6" r="12" fill="#ffd54f"/><text x="150" y="11" text-anchor="middle" font-size="15" font-weight="700" fill="#5a3a00">?</text></g>
+</g></g></g>
+<!-- PENYU -->
+<g transform="translate(0,300)"><g class="drift"><g class="bob"><g class="animal" data-a="penyu" tabindex="0" role="button" aria-label="Penyu">
+<path class="flap" d="M26 30 Q8 48 2 44 Q10 30 22 26Z" fill="#9bb85a"/>
+<path d="M14 24 L4 28 L16 32Z" fill="#9bb85a"/><ellipse cx="50" cy="34" rx="30" ry="7" fill="#d9c27a"/>
+<ellipse cx="52" cy="20" rx="34" ry="20" fill="#4f8a3c"/><path d="M30 10 q22 -8 44 0 M26 22 q26 8 52 0 M52 1 v38" stroke="#356a28" stroke-width="2.5" fill="none"/>
+<ellipse cx="94" cy="24" rx="14" ry="10" fill="#a5c46a"/><circle cx="99" cy="21" r="2.6" fill="#111"/>
+<path class="flap" d="M62 30 Q88 54 104 48 Q86 36 70 28Z" fill="#a5c46a"/>
+<g class="q"><circle cx="52" cy="-26" r="12" fill="#ffd54f"/><text x="52" y="-21" text-anchor="middle" font-size="15" font-weight="700" fill="#5a3a00">?</text></g>
+</g></g></g></g>
+<!-- HIU -->
+<g transform="translate(0,205)"><g class="swim"><g class="bob" style="animation-duration:3.5s"><g class="animal" data-a="hiu" tabindex="0" role="button" aria-label="Hiu">
+<path class="tail" d="M6 30 L-30 -2 L-14 30 L-30 62Z" fill="#6f8494"/>
+<path d="M0 30 Q20 8 80 8 Q140 8 178 32 Q140 52 80 52 Q30 52 0 30Z" fill="#7f93a3"/><path d="M0 36 Q80 28 180 34 V60 H0Z" fill="#eaf2f6" clip-path="url(#sb)"/>
+<path d="M70 10 L94 -24 L106 10Z" fill="#6f8494"/><path d="M100 46 L84 74 L124 52Z" fill="#6f8494"/>
+<circle cx="146" cy="27" r="3.6" fill="#111"/><path d="M112 22 v14 M118 22 v14 M124 22 v14" stroke="#5f7384" stroke-width="2"/><path d="M148 41 Q162 42 174 36" stroke="#3b4a56" stroke-width="2" fill="none"/><path d="M152 41 l3 5 l3 -5 M162 40 l3 5 l3 -6" fill="#fff"/>
+<g class="q"><circle cx="95" cy="-50" r="12" fill="#ffd54f"/><text x="95" y="-45" text-anchor="middle" font-size="15" font-weight="700" fill="#5a3a00">?</text></g>
+</g></g></g></g>
+<!-- GURITA -->
+<g transform="translate(590,298)"><g class="animal" data-a="gurita" tabindex="0" role="button" aria-label="Gurita">
+<g stroke="#d9546a" stroke-width="12" fill="none" stroke-linecap="round"><path class="tent" d="M30 56 Q10 80 20 100 Q24 112 12 118"/><path class="tent" d="M42 62 Q34 90 42 108 Q46 120 36 126" style="animation-delay:-.5s"/><path class="tent" d="M54 64 Q52 92 58 114" style="animation-delay:-1s"/><path class="tent" d="M68 64 Q74 92 66 114" style="animation-delay:-1.5s"/><path class="tent" d="M80 62 Q92 88 82 108 Q80 120 92 126" style="animation-delay:-2s"/><path class="tent" d="M92 56 Q112 78 100 100 Q96 112 110 118" style="animation-delay:-2.5s"/></g>
+<g fill="#f6a5b2"><circle cx="20" cy="96" r="2.4"/><circle cx="40" cy="104" r="2.4"/><circle cx="90" cy="104" r="2.4"/><circle cx="102" cy="96" r="2.4"/></g>
+<g class="breath"><ellipse cx="60" cy="30" rx="38" ry="34" fill="#d9546a"/><g fill="#c03e58"><circle cx="48" cy="10" r="4"/><circle cx="68" cy="6" r="3.4"/><circle cx="78" cy="16" r="3"/></g>
+<circle cx="45" cy="36" r="9" fill="#fff"/><circle cx="75" cy="36" r="9" fill="#fff"/><circle cx="47" cy="37" r="4.4" fill="#111"/><circle cx="73" cy="37" r="4.4" fill="#111"/><path d="M52 52 Q60 57 68 52" stroke="#8c2a3e" stroke-width="2.4" fill="none" stroke-linecap="round"/></g>
+<g class="q"><circle cx="60" cy="-22" r="12" fill="#ffd54f"/><text x="60" y="-17" text-anchor="middle" font-size="15" font-weight="700" fill="#5a3a00">?</text></g>
+</g></g>
+<!-- PENYELAM (hiasan) -->
+<g class="fR" style="animation-duration:60s;animation-delay:-14s" pointer-events="none" aria-hidden="true"><g transform="translate(0,275)"><g class="bob" style="animation-duration:6s"><g transform="rotate(-5)">
+<g class="kick" style="animation-delay:-.5s"><path d="M-16 4 L-42 10" stroke="#1f2d3d" stroke-width="6" stroke-linecap="round"/><path d="M-42 10 L-62 3 L-60 18Z" fill="#ff7043"/></g>
+<g class="kick"><path d="M-16 0 L-42 5" stroke="#2c3e52" stroke-width="6" stroke-linecap="round"/><path d="M-42 5 L-62 -2 L-60 13Z" fill="#ff8a65"/></g>
+<ellipse cx="0" cy="0" rx="22" ry="8" fill="#1f2d3d"/><path d="M-12 -2 h22" stroke="#4fc3f7" stroke-width="2"/>
+<rect x="-14" y="-17" width="30" height="9" rx="4.5" fill="#f2b327"/><rect x="-14" y="-13" width="30" height="2" fill="#c98f10"/>
+<path d="M16 2 Q32 10 41 7" stroke="#1f2d3d" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="43" cy="7" r="3" fill="#f1c9a0"/>
+<circle cx="27" cy="-3" r="7.5" fill="#1f2d3d"/><ellipse cx="31" cy="-2" rx="5" ry="5.5" fill="#f1c9a0"/><rect x="29" y="-7" width="11" height="8" rx="3" fill="#9be7ff" stroke="#222" stroke-width="1.6"/>
+<path d="M14 -12 Q30 -16 35 3" stroke="#555" stroke-width="2" fill="none"/><circle cx="35" cy="4" r="2.4" fill="#777"/>
+<g fill="none" stroke="#fff" stroke-width="1.3"><circle class="bs" cx="38" cy="-2" r="2.4"/><circle class="bs" cx="40" cy="-2" r="1.8" style="animation-delay:-.8s"/><circle class="bs" cx="37" cy="-2" r="2.8" style="animation-delay:-1.6s"/></g>
+</g></g></g></g>
+<g id="fx"></g>
+</svg>
+<div id="info"><div id="ic">🌊</div><div><div id="nm">Selamat datang di laut!</div><div id="tx">Sentuh atau klik hiu, paus, gurita, atau penyu untuk mendengar penjelasannya dan melihat nama hewan dalam bahasa Arab dan Inggris. Cari tanda “?” kuning!</div><button id="snd">🔊 Suara: nyala</button><div id="vn" style="font-size:.8rem;opacity:.7;margin-top:6px"></div></div></div>
+</div>
+<script>
+var $=function(i){return document.getElementById(i)};
+var D={hiu:{e:"🦈",n:"Hiu",en:"Shark",ar:"قرش",f:"Hiu adalah ikan pemangsa yang kerangkanya dari tulang rawan, bukan tulang keras. Ia bernapas dengan insang, giginya terus tumbuh dan diganti, dan indra penciumannya sangat tajam untuk menemukan mangsa dari jauh."},
+paus:{e:"🐋",n:"Paus",en:"Whale",ar:"حوت",f:"Paus bukan ikan, melainkan mamalia laut. Ia bernapas dengan paru-paru lewat lubang di kepalanya, sehingga harus naik ke permukaan. Paus menyusui anaknya dan berkomunikasi lewat nyanyian yang bergema jauh di dalam laut. Paus biru adalah hewan terbesar di bumi."},
+gurita:{e:"🐙",n:"Gurita",en:"Octopus",ar:"أخطبوط",f:"Gurita punya delapan lengan, tiga jantung, dan darah berwarna biru. Ia sangat cerdas, bisa mengubah warna dan bentuk kulitnya untuk menyamar, dan menyemprotkan tinta untuk kabur dari musuh."},
+penyu:{e:"🐢",n:"Penyu",en:"Sea turtle",ar:"سلحفاة بحرية",f:"Penyu hidup di laut dan berenang dengan kaki berbentuk sirip. Ia bertelur di pantai berpasir, lalu tukik yang menetas berlari menuju laut. Penyu termasuk hewan dilindungi karena jumlahnya makin berkurang."}};
+var r=function(){return Math.random()},fx=$("fx");
+var NS="http://www.w3.org/2000/svg",fs=$("fsh");
+function mk(t,at,p){var e=document.createElementNS(NS,t);for(var k in at)e.setAttribute(k,at[k]);(p||fs).appendChild(e);return e}
+function school(n,y,dir,dur,base,col,sc){for(var i=0;i<n;i++){var o=mk("g",{class:dir>0?"fR":"fL"});o.style.animationDuration=dur+"s";o.style.animationDelay=(base-i*.45)+"s";
+var p=mk("g",{transform:"translate("+(r()*10)+","+(y+(r()-.5)*34)+")"},o),b=mk("g",{"class":"bob"},p);b.style.animationDuration=(2+r()*2)+"s";b.style.animationDelay=(-r()*3)+"s";
+mk("use",{href:"#fish",fill:col,transform:"scale("+(dir>0?sc:-sc)+","+sc+")"},b)}}
+school(5,170,1,28,-6,"#ffb74d",1);school(4,300,-1,34,-14,"#f48fb1",.9);school(6,255,1,40,-25,"#fff176",.75);school(3,350,-1,30,-4,"#ff8a65",1.1);school(4,110,-1,36,-20,"#80deea",.8);
+
+for(var i=0;i<16;i++){var c=document.createElementNS("http://www.w3.org/2000/svg","circle");c.setAttribute("cx",20+r()*760);c.setAttribute("cy",440);c.setAttribute("r",2+r()*4);c.setAttribute("fill","none");c.setAttribute("stroke","#fff");c.setAttribute("stroke-width","1.5");c.setAttribute("class","bub");c.style.animationDuration=(6+r()*7)+"s";c.style.animationDelay=(-r()*12)+"s";fx.appendChild(c)}
+var jf=$("jf");
+function jelly(x,y,sc,col,dur,dl){var o=mk("g",{transform:"translate("+x+","+y+")"},jf),d=mk("g",{"class":"jd"},o);d.style.animationDuration=dur+"s";d.style.animationDelay=dl+"s";var p=mk("g",{"class":"jp"},d);p.style.animationDuration=(1.8+r()*1.2)+"s";p.style.animationDelay=(-r()*2)+"s";mk("use",{href:"#jelly",fill:col,stroke:col,transform:"scale("+sc+")"},p)}
+[[540,110,1.6,"#f8bbd9"],[600,170,1.1,"#ce93d8"],[670,95,.9,"#b3e5fc"],[700,190,1.3,"#f8bbd9"],[520,230,.8,"#ce93d8"],[470,150,1,"#b3e5fc"],[745,140,.7,"#f8bbd9"]].forEach(function(j,i){jelly(j[0],j[1],j[2],j[3],10+r()*6,-r()*10)});
+var AC=null,on=true,tm=null;
+function ctx(){if(!AC){var C=window.AudioContext||window.webkitAudioContext;if(C)AC=new C()}if(AC&&AC.state==="suspended")AC.resume();return AC}
+function tone(t0,f0,f1,d,v,fc,type,am){var c=AC,t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain(),fl=c.createBiquadFilter();o.type=type;fl.type="lowpass";fl.frequency.value=fc;o.frequency.setValueAtTime(f0,t);o.frequency.exponentialRampToValueAtTime(f1,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(v,t+d*.15);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(fl);fl.connect(g);
+if(am){var l=c.createOscillator(),lg=c.createGain();l.frequency.value=am;lg.gain.value=v*.6;l.connect(lg);lg.connect(g.gain);l.start(t);l.stop(t+d+.05)}
+g.connect(c.destination);o.start(t);o.stop(t+d+.05)}
+function sfx(a){if(!on||!ctx())return 0;
+if(a==="paus"){tone(0,180,420,1.1,.3,900,"sine",5);tone(1,420,150,1.5,.3,900,"sine",4);return 2.5}
+if(a==="hiu"){var t=[0,.5,.9,1.2,1.45,1.65];t.forEach(function(x,i){tone(x,i%2?87:82,i%2?86:81,.3,.4,400,"sine")});return 2}
+if(a==="gurita"){for(var i=0;i<6;i++)tone(i*.15,300+i*40,700+i*40,.1,.2,2000,"sine");return 1.1}
+tone(0,260,170,.45,.22,1200,"triangle");tone(.6,240,160,.45,.22,1200,"triangle");return 1.2}
+function say(text,delay){var S=window.speechSynthesis;if(!on||!S)return;S.cancel();clearTimeout(tm);tm=setTimeout(function(){var u=new SpeechSynthesisUtterance(text);u.lang="id-ID";u.rate=.95;var vs=S.getVoices().filter(function(v){return v.lang&&v.lang.toLowerCase().indexOf("id")===0});if(vs[0]){u.voice=vs[0];$("vn").textContent=""}else $("vn").textContent="Perangkat ini belum punya suara bahasa Indonesia, jadi pelafalan bisa kurang pas.";S.speak(u)},delay*1000)}
+$("snd").onclick=function(){on=!on;this.textContent=on?"🔊 Suara: nyala":"🔇 Suara: mati";if(!on&&window.speechSynthesis)speechSynthesis.cancel()};
+function show(a){var d=D[a];
+$("ic").textContent=d.e;$("nm").innerHTML=d.n+' · <span lang="en">'+d.en+'</span> · <span lang="ar" dir="rtl" style="font-size:1.3em">'+d.ar+'</span>';$("tx").textContent=d.f;
+var el=document.querySelector('[data-a="'+a+'"]');el.classList.remove("pop");void el.getBoundingClientRect();el.classList.add("pop");
+var dur=0;try{dur=sfx(a)}catch(e){}say(d.n+". "+d.f,dur)}
+document.querySelectorAll(".animal").forEach(function(el){var a=el.dataset.a;
+el.addEventListener("click",function(){show(a)});
+el.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();show(a)}})});
+</script></body></html>
